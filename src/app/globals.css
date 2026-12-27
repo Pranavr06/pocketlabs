@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --pl-bg: #f6f8fb;
+  --pl-surface: #ffffff;
+  --pl-surface-2: #f0f3f8;
+  --pl-border: rgba(15, 23, 42, 0.1);
+  --pl-text: #0f172a;
+  --pl-muted: #475569;
+  --pl-grid: rgba(15, 23, 42, 0.045);
+}
+
+.dark {
+  --pl-bg: #0b0d12;
+  --pl-surface: #121620;
+  --pl-surface-2: #171c28;
+  --pl-border: rgba(255, 255, 255, 0.1);
+  --pl-text: #eef1f6;
+  --pl-muted: #94a3b8;
+  --pl-grid: rgba(255, 255, 255, 0.03);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: var(--pl-bg);
+  color: var(--pl-text);
+  min-height: 100%;
+}
+
+body {
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.pl-surface {
+  background: var(--pl-surface);
+  border-color: var(--pl-border);
+}
+
+.pl-surface-2 {
+  background: var(--pl-surface-2);
+  border-color: var(--pl-border);
+}
+
+.pl-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--pl-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--pl-grid) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+}
