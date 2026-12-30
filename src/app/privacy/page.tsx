@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Cpu, Database, EyeOff, Lock, Settings, ShieldCheck } from "lucide-react";
+import { Cpu, Database, EyeOff, Lock, Settings, ShieldCheck } from "lucide-react";
+import { BackButton } from "@/components/BackButton";
 import { SITE_OG_IMAGE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -59,13 +60,7 @@ const PILLARS = [
 export default function PrivacyPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-      <Link
-        href="/"
-        className="mb-6 inline-flex items-center gap-1.5 text-xs font-medium text-[var(--pl-muted)] hover:text-[var(--pl-text)]"
-      >
-        <ArrowLeft className="h-4 w-4" strokeWidth={1.75} />
-        Back to PocketLabs
-      </Link>
+      <BackButton label="Back" fallbackHref="/" className="mb-6" />
 
       <div className="flex items-center gap-2">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0F5C45]/10 px-3 py-1 font-mono text-[11px] font-semibold text-[#0F5C45] dark:bg-[#F28C28]/15 dark:text-[#F28C28]">

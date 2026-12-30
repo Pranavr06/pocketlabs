@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_OG_IMAGE } from "@/lib/site";
 import {
-  ArrowLeft,
   Bug,
   ExternalLink,
   Github,
@@ -15,6 +14,7 @@ import {
   MessageSquare,
   Sparkles,
 } from "lucide-react";
+import { BackButton } from "@/components/BackButton";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -122,13 +122,7 @@ const CONTACT_LINKS = [
 export default function ContactPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-      <Link
-        href="/"
-        className="mb-6 inline-flex items-center gap-1.5 text-xs font-medium text-[var(--pl-muted)] hover:text-[var(--pl-text)]"
-      >
-        <ArrowLeft className="h-4 w-4" strokeWidth={1.75} />
-        Back to PocketLabs
-      </Link>
+      <BackButton label="Back" fallbackHref="/" className="mb-6" />
 
       <h1 className="font-serif text-4xl tracking-tight">Contact</h1>
       <p className="mt-2 text-sm text-[var(--pl-muted)]">

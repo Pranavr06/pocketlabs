@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
-import { ArrowLeft, Pin } from "lucide-react";
+import { Pin } from "lucide-react";
+import { BackButton } from "./BackButton";
 import {
   getFavoriteSlugs,
   recordRecentSlug,
@@ -27,13 +27,7 @@ export function ToolHeader({ slug, title, description, category }: ToolHeaderPro
   return (
     <div className="no-print mb-8 border-b border-[var(--pl-border)] pb-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--pl-muted)] transition-colors duration-150 hover:text-[var(--pl-text)]"
-        >
-          <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />
-          All tools
-        </Link>
+        <BackButton label="All tools" fallbackHref="/#tools" />
 
         <div className="flex items-center gap-3">
           <span className="font-mono text-xs text-[var(--pl-subtle)]">

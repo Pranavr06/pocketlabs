@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
-import { ArrowLeft, Moon, Sun, Trash2 } from "lucide-react";
+import { Moon, Sun, Trash2 } from "lucide-react";
+import { BackButton } from "@/components/BackButton";
 import {
   clearAllPocketLabsData,
   clearFavorites,
@@ -44,13 +44,7 @@ export default function SettingsPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-      <Link
-        href="/"
-        className="mb-6 inline-flex items-center gap-1.5 text-xs font-medium text-[var(--pl-muted)] hover:text-[var(--pl-text)]"
-      >
-        <ArrowLeft className="h-4 w-4" strokeWidth={1.75} />
-        Back to PocketLabs
-      </Link>
+      <BackButton label="Back" fallbackHref="/" className="mb-6" />
 
       <h1 className="font-serif text-4xl tracking-tight">Settings</h1>
       <p className="mt-2 text-sm text-[var(--pl-muted)]">

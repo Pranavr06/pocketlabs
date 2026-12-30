@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { FlaskConical, Moon, Settings, Sun } from "lucide-react";
 import { NavbarSearch } from "./NavbarSearch";
 import { FileHandoffProvider } from "@/lib/file-handoff";
@@ -9,6 +10,16 @@ import { getStoredTheme, setStoredTheme, type ThemeMode } from "@/lib/local-stor
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<ThemeMode>("light");
+  const pathname = usePathname();
+  const initialPathRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (initialPathRef.current === null) {
+      initialPathRef.current = pathname;
+    } else if (initialPathRef.current !== pathname) {
+      sessionStorage.setItem("pl_in_app", "1");
+    }
+  }, [pathname]);
 
   useEffect(() => {
     const initial = getStoredTheme();
