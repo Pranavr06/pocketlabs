@@ -100,7 +100,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <span>
                 &copy; {(() => {
                   const y = new Date().getFullYear();
-                  return `${y}-${String((y + 1) % 100).padStart(2, "0")}`;
+                  return y > 2026 ? `2026-${String(y).slice(-2)}` : "2026";
                 })()}{" "}
                 PocketLabs &middot; Pranav R. Open-source under the MIT License.
               </span>
