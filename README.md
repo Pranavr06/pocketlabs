@@ -2,6 +2,8 @@
 
 A local-first, zero-upload browser toolbox built for students, developers, and everyday work. Scan documents to PDF, check ATS resume compatibility, format A4 letters, redact sensitive PII, edit images/audio/video, manage ZIP archives, generate invoices, and track monthly student expenses—all **100% locally in your browser** with no accounts and **0 bytes uploaded**.
 
+**Live:** [pocketlabs-tools.vercel.app](https://pocketlabs-tools.vercel.app)
+
 ---
 
 ## Highlights

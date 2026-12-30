@@ -1,6 +1,6 @@
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") ||
-  "https://pocketlabs.vercel.app";
+  "https://pocketlabs-tools.vercel.app";
 
 export const SITE_NAME = "PocketLabs";
 
