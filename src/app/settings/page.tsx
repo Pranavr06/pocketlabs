@@ -96,7 +96,12 @@ export default function SettingsPage() {
         </section>
 
         <section className="rounded-2xl border border-[var(--pl-border)] bg-[var(--pl-surface)] p-6 space-y-3">
-          <h2 className="text-sm font-semibold">Local cache &amp; privacy</h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-sm font-semibold">Local cache &amp; privacy</h2>
+            <span className="rounded-full border border-[#0F5C45]/25 bg-[#0F5C45]/10 px-3 py-1 font-mono text-[11px] font-semibold text-[#0F5C45] dark:border-[#F28C28]/30 dark:bg-[#F28C28]/10 dark:text-[#F28C28]">
+              0 bytes uploaded
+            </span>
+          </div>
 
           <Row
             title="Recent searches"

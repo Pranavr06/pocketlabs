@@ -1,32 +1,7 @@
-import Link from "next/link";
-import { ArrowRight, Camera, FileSearch, Mail } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { UniversalDropzone } from "@/components/UniversalDropzone";
 import { TaglineReveal } from "@/components/TaglineReveal";
 import { ToolGrid } from "@/components/ToolGrid";
-
-const SPOTLIGHTS = [
-  {
-    slug: "pdf-scanner-studio",
-    title: "Mobile Document Scanner",
-    desc: "Snap notes on your phone, apply crisp B&W scan filters, and export a clean multi-page PDF.",
-    icon: Camera,
-    accent: "bg-[#0F5C45] text-white",
-  },
-  {
-    slug: "ats-xray",
-    title: "ATS Resume X-Ray",
-    desc: "See the exact reading order hiring software extracts and catch missing job keywords before applying.",
-    icon: FileSearch,
-    accent: "bg-[#F28C28] text-[#09261D]",
-  },
-  {
-    slug: "letter-formatter",
-    title: "Formal & Informal Letters",
-    desc: "Generate crisp A4 formal letters, leave requests, and personal notes ready to print or save as PDF.",
-    icon: Mail,
-    accent: "bg-[#093B2C] text-white",
-  },
-];
 
 export default function HomePage() {
   return (
@@ -64,39 +39,6 @@ export default function HomePage() {
 
       {/* Main White Editorial Surface */}
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Three Spotlight Cards */}
-        <section className="grid gap-4 pt-12 md:grid-cols-3">
-          {SPOTLIGHTS.map((item) => {
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.slug}
-                href={`/tools/${item.slug}`}
-                className={`group flex flex-col justify-between rounded-2xl p-6 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 ${item.accent}`}
-              >
-                <div>
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-black/15">
-                    <Icon className="h-5 w-5" strokeWidth={1.75} />
-                  </div>
-                  <h2 className="mt-5 font-serif text-2xl tracking-tight">
-                    {item.title}
-                  </h2>
-                  <p className="mt-2 text-xs leading-relaxed opacity-85">
-                    {item.desc}
-                  </p>
-                </div>
-                <span className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold">
-                  Launch tool
-                  <ArrowRight
-                    className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
-                    strokeWidth={2}
-                  />
-                </span>
-              </Link>
-            );
-          })}
-        </section>
-
         <TaglineReveal
           lines={[
             "Your assignments, scans, and bills",

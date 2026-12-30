@@ -160,7 +160,7 @@ export function ImageStudioTool() {
               Drop PNG, JPG, WebP, AVIF, or SVG files
             </p>
             <p className="mt-1 text-xs text-[var(--pl-muted)]">
-              Batch compressed in Web Workers — 0 bytes uploaded.
+              Batch compressed locally in Web Workers.
             </p>
           </div>
 

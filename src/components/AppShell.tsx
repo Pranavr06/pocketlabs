@@ -67,28 +67,44 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <main className="flex-1">{children}</main>
 
         <footer className="no-print border-t border-[var(--pl-border)] bg-[#093B2C] py-10 text-white dark:bg-[#04110D]">
-          <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6">
-            <div>
-              <div className="flex items-center gap-2">
-                <FlaskConical className="h-4 w-4 text-[#F28C28]" strokeWidth={1.75} />
-                <span className="font-serif text-xl tracking-tight text-white">
-                  PocketLabs
-                </span>
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+              <div>
+                <div className="flex items-center gap-2">
+                  <FlaskConical className="h-4 w-4 text-[#F28C28]" strokeWidth={1.75} />
+                  <span className="font-serif text-xl tracking-tight text-white">
+                    PocketLabs
+                  </span>
+                </div>
+                <p className="mt-1.5 text-xs text-white/70">
+                  Every file stays on your device. Zero uploads, no account required.
+                </p>
               </div>
-              <p className="mt-1.5 text-xs text-white/70">
-                Every file stays on your device. Zero uploads, no account required.
-              </p>
+              <div className="flex flex-wrap items-center gap-5 text-xs text-white/75">
+                <Link href="/#tools" className="hover:text-white">
+                  All tools
+                </Link>
+                <Link href="/privacy" className="hover:text-white">
+                  Privacy
+                </Link>
+                <Link href="/contact" className="hover:text-white">
+                  Contact
+                </Link>
+                <Link href="/settings" className="hover:text-white">
+                  Settings
+                </Link>
+              </div>
             </div>
-            <div className="flex flex-wrap items-center gap-5 text-xs text-white/75">
-              <Link href="/#tools" className="hover:text-white">
-                All tools
-              </Link>
-              <Link href="/settings" className="hover:text-white">
-                Settings
-              </Link>
-              <span className="font-mono text-[11px] text-[#F28C28]">
-                0 bytes uploaded
+
+            <div className="mt-6 flex flex-col items-start justify-between gap-2 border-t border-white/10 pt-5 text-[11px] text-white/60 sm:flex-row sm:items-center">
+              <span>
+                &copy; {(() => {
+                  const y = new Date().getFullYear();
+                  return `${y}-${String((y + 1) % 100).padStart(2, "0")}`;
+                })()}{" "}
+                PocketLabs &middot; Pranav R. Open-source under the MIT License.
               </span>
+              <span>Contributions welcome.</span>
             </div>
           </div>
         </footer>
