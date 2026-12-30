@@ -1,80 +1,75 @@
 import {
-  ArrowLeftRight,
-  Braces,
+  ArrowDownUp,
+  Calculator,
+  Camera,
   ClipboardList,
+  Contact,
   Crop,
   Eraser,
   EyeOff,
+  FileArchive,
   FileSearch,
   FileStack,
+  FileText,
   FileWarning,
   Film,
   Frame,
-  Hash,
   ImageDown,
   Images,
-  KeyRound,
+  LayoutTemplate,
+  Mail,
   Minimize2,
+  Music,
+  PenTool,
+  Presentation,
   QrCode,
-  Regex,
+  Receipt,
   ScanSearch,
-  ShieldCheck,
   Stamp,
+  Volume2,
+  Wallet,
   Workflow,
 } from "lucide-react";
 import type { ToolIconName } from "@/lib/tools-registry";
 
 export function ToolIcon({
   name,
-  className = "h-5 w-5",
+  className = "h-4 w-4",
 }: {
   name: ToolIconName;
   className?: string;
 }) {
+  const props = { className, strokeWidth: 1.5 };
   switch (name) {
-    case "FileSearch":
-      return <FileSearch className={className} />;
-    case "ClipboardList":
-      return <ClipboardList className={className} />;
-    case "EyeOff":
-      return <EyeOff className={className} />;
-    case "Eraser":
-      return <Eraser className={className} />;
-    case "Film":
-      return <Film className={className} />;
-    case "ScanSearch":
-      return <ScanSearch className={className} />;
-    case "Workflow":
-      return <Workflow className={className} />;
-    case "ImageDown":
-      return <ImageDown className={className} />;
-    case "Crop":
-      return <Crop className={className} />;
-    case "FileWarning":
-      return <FileWarning className={className} />;
-    case "Frame":
-      return <Frame className={className} />;
-    case "FileStack":
-      return <FileStack className={className} />;
-    case "Minimize2":
-      return <Minimize2 className={className} />;
-    case "Images":
-      return <Images className={className} />;
-    case "Stamp":
-      return <Stamp className={className} />;
-    case "Braces":
-      return <Braces className={className} />;
-    case "KeyRound":
-      return <KeyRound className={className} />;
-    case "Regex":
-      return <Regex className={className} />;
-    case "Hash":
-      return <Hash className={className} />;
-    case "ShieldKeyhole":
-      return <ShieldCheck className={className} />;
-    case "ArrowLeftRight":
-      return <ArrowLeftRight className={className} />;
-    case "QrCode":
-      return <QrCode className={className} />;
+    case "FileSearch": return <FileSearch {...props} />;
+    case "Mail": return <Mail {...props} />;
+    case "ClipboardList": return <ClipboardList {...props} />;
+    case "EyeOff": return <EyeOff {...props} />;
+    case "Eraser": return <Eraser {...props} />;
+    case "Film": return <Film {...props} />;
+    case "ScanSearch": return <ScanSearch {...props} />;
+    case "Workflow": return <Workflow {...props} />;
+    case "Camera": return <Camera {...props} />;
+    case "ArrowDownUp": return <ArrowDownUp {...props} />;
+    case "PenTool": return <PenTool {...props} />;
+    case "Presentation": return <Presentation {...props} />;
+    case "FileText": return <FileText {...props} />;
+    case "ImageDown": return <ImageDown {...props} />;
+    case "Crop": return <Crop {...props} />;
+    case "FileWarning": return <FileWarning {...props} />;
+    case "Frame": return <Frame {...props} />;
+    case "LayoutTemplate": return <LayoutTemplate {...props} />;
+    case "FileStack": return <FileStack {...props} />;
+    case "Minimize2": return <Minimize2 {...props} />;
+    case "Images": return <Images {...props} />;
+    case "Stamp": return <Stamp {...props} />;
+    case "Music": return <Music {...props} />;
+    case "Volume2": return <Volume2 {...props} />;
+    case "FileArchive": return <FileArchive {...props} />;
+    case "Receipt": return <Receipt {...props} />;
+    case "Calculator": return <Calculator {...props} />;
+    case "Wallet": return <Wallet {...props} />;
+    case "QrCode": return <QrCode {...props} />;
+    case "Contact": return <Contact {...props} />;
   }
 }

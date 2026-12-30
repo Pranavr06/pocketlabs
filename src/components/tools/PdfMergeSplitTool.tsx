@@ -113,7 +113,7 @@ function MergePanel({ initialFiles }: { initialFiles: File[] }) {
       const out = await merged.save();
       downloadBlob(
         new Blob([out as BlobPart], { type: "application/pdf" }),
-        "pocketlab-merged.pdf"
+        "pocketlabs-merged.pdf"
       );
     } finally {
       setWorking(false);

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Clock, Pin } from "lucide-react";
+import { ArrowUpRight, Pin } from "lucide-react";
 import {
   getToolBySlug,
   TOOL_CATEGORIES,
@@ -11,7 +11,6 @@ import {
 } from "@/lib/tools-registry";
 import {
   getFavoriteSlugs,
-  getRecentSlugs,
   toggleFavoriteSlug,
 } from "@/lib/local-store";
 import { ToolIcon } from "./ToolIcon";
@@ -19,11 +18,9 @@ import { ToolIcon } from "./ToolIcon";
 export function ToolGrid() {
   const [activeCategory, setActiveCategory] = useState<"All" | ToolCategory>("All");
   const [favorites, setFavorites] = useState<string[]>([]);
-  const [recents, setRecents] = useState<string[]>([]);
 
   useEffect(() => {
     setFavorites(getFavoriteSlugs());
-    setRecents(getRecentSlugs());
   }, []);
 
   const visibleTools =
@@ -35,63 +32,40 @@ export function ToolGrid() {
     .map((s) => getToolBySlug(s))
     .filter((t): t is NonNullable<typeof t> => Boolean(t));
 
-  const recentTools = recents
-    .map((s) => getToolBySlug(s))
-    .filter((t): t is NonNullable<typeof t> => Boolean(t));
-
   return (
-    <div className="mt-10 space-y-10">
-      {(pinnedTools.length > 0 || recentTools.length > 0) && (
-        <section className="grid gap-4 md:grid-cols-2">
-          {pinnedTools.length > 0 && (
-            <div className="rounded-2xl border border-[var(--pl-border)] bg-[var(--pl-surface)] p-4">
-              <div className="mb-2.5 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--pl-muted)]">
-                <Pin className="h-3.5 w-3.5 text-emerald-500" />
-                Pinned Favorites
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {pinnedTools.map((tool) => (
-                  <Link
-                    key={tool.slug}
-                    href={`/tools/${tool.slug}`}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--pl-border)] bg-[var(--pl-surface-2)] px-2.5 py-1.5 text-xs font-medium transition hover:border-emerald-500/40"
-                  >
-                    <ToolIcon name={tool.icon} className="h-3.5 w-3.5 text-emerald-500" />
-                    {tool.shortName}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {recentTools.length > 0 && (
-            <div className="rounded-2xl border border-[var(--pl-border)] bg-[var(--pl-surface)] p-4">
-              <div className="mb-2.5 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--pl-muted)]">
-                <Clock className="h-3.5 w-3.5 text-sky-500" />
-                Recently Used
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {recentTools.map((tool) => (
-                  <Link
-                    key={tool.slug}
-                    href={`/tools/${tool.slug}`}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--pl-border)] bg-[var(--pl-surface-2)] px-2.5 py-1.5 text-xs font-medium transition hover:border-sky-500/40"
-                  >
-                    <ToolIcon name={tool.icon} className="h-3.5 w-3.5 text-sky-500" />
-                    {tool.shortName}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
+    <div id="tools" className="space-y-8 pb-20">
+      {pinnedTools.length > 0 && (
+        <section className="rounded-2xl border border-[var(--pl-border)] bg-[var(--pl-surface)] p-5">
+          <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-[#0F5C45] dark:text-[#F28C28]">
+            <Pin className="h-3.5 w-3.5" strokeWidth={1.75} />
+            Pinned tools
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {pinnedTools.map((tool) => (
+              <Link
+                key={tool.slug}
+                href={`/tools/${tool.slug}`}
+                className="inline-flex h-9 items-center gap-2 rounded-lg border border-[var(--pl-border)] bg-[var(--pl-bg)] px-3 text-xs font-medium transition-colors duration-200 hover:border-[#F28C28]"
+              >
+                <ToolIcon name={tool.icon} className="h-4 w-4 text-[#0F5C45] dark:text-[#F28C28]" />
+                {tool.shortName}
+              </Link>
+            ))}
+          </div>
         </section>
       )}
 
       <section>
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-[var(--pl-muted)]">
-            All Tools ({visibleTools.length})
-          </h2>
+        <div className="mb-6 flex flex-col gap-4 border-b border-[var(--pl-border)] pb-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 className="font-serif text-3xl tracking-tight sm:text-4xl">
+              Explore the suite
+            </h2>
+            <p className="mt-1 text-sm text-[var(--pl-muted)]">
+              <span className="font-mono tabular-nums">{visibleTools.length}</span>{" "}
+              utilities running locally inside your browser
+            </p>
+          </div>
 
           <div className="flex flex-wrap gap-1.5">
             {TOOL_CATEGORIES.map((category) => {
@@ -100,10 +74,10 @@ export function ToolGrid() {
                 <button
                   key={category}
                   onClick={() => setActiveCategory(category)}
-                  className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
+                  className={`h-9 rounded-full px-4 text-xs font-semibold transition-colors duration-200 ${
                     active
-                      ? "border-emerald-500/45 bg-emerald-500/15 text-emerald-700 dark:text-emerald-200"
-                      : "border-[var(--pl-border)] bg-[var(--pl-surface)] text-[var(--pl-muted)] hover:text-[var(--pl-text)]"
+                      ? "bg-[#0F5C45] text-white dark:bg-[#F28C28] dark:text-[#071913]"
+                      : "border border-[var(--pl-border)] bg-[var(--pl-surface)] text-[var(--pl-muted)] hover:border-[#0F5C45]/40 hover:text-[var(--pl-text)]"
                   }`}
                 >
                   {category}
@@ -119,41 +93,42 @@ export function ToolGrid() {
             return (
               <div
                 key={tool.slug}
-                className="group relative flex flex-col justify-between rounded-2xl border border-[var(--pl-border)] bg-[var(--pl-surface)] p-5 transition hover:-translate-y-0.5 hover:border-emerald-500/40"
+                className="group flex flex-col justify-between rounded-2xl border border-[var(--pl-border)] bg-[var(--pl-surface)] p-6 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#0F5C45]/45 hover:bg-white dark:hover:bg-[var(--pl-surface-2)]"
               >
                 <div>
-                  <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-center justify-between gap-2">
                     <Link
                       href={`/tools/${tool.slug}`}
-                      className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--pl-border)] bg-[var(--pl-surface-2)] text-emerald-600 dark:text-emerald-300"
+                      className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0F5C45] text-white transition-colors duration-200 group-hover:bg-[#F28C28] group-hover:text-[#09261D]"
                     >
-                      <ToolIcon name={tool.icon} className="h-5 w-5" />
+                      <ToolIcon name={tool.icon} className="h-4.5 w-4.5" />
                     </Link>
-                    <div className="flex items-center gap-1.5">
+
+                    <div className="flex items-center gap-2">
                       {tool.badge && (
-                        <span className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
+                        <span className="rounded-full bg-[#F28C28]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#B45E08] dark:text-[#F28C28]">
                           {tool.badge}
                         </span>
                       )}
                       <button
                         onClick={() => setFavorites(toggleFavoriteSlug(tool.slug))}
                         aria-label={isPinned ? "Unpin tool" : "Pin tool"}
-                        className={`rounded-lg p-1.5 transition ${
+                        className={`rounded-lg p-1.5 transition-colors duration-200 ${
                           isPinned
-                            ? "text-emerald-500"
-                            : "text-[var(--pl-muted)] opacity-60 hover:opacity-100"
+                            ? "text-[#F28C28]"
+                            : "text-[var(--pl-subtle)] opacity-60 hover:opacity-100"
                         }`}
                       >
-                        <Pin className="h-3.5 w-3.5" />
+                        <Pin className="h-4 w-4" strokeWidth={1.75} />
                       </button>
                     </div>
                   </div>
 
-                  <Link href={`/tools/${tool.slug}`} className="mt-4 block">
-                    <h3 className="text-base font-semibold tracking-tight group-hover:text-emerald-600 dark:group-hover:text-emerald-300">
+                  <Link href={`/tools/${tool.slug}`} className="mt-5 block">
+                    <h3 className="text-[16px] font-semibold tracking-tight group-hover:text-[#0F5C45] dark:group-hover:text-[#F28C28]">
                       {tool.name}
                     </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[var(--pl-muted)]">
+                    <p className="mt-2 text-[13px] leading-relaxed text-[var(--pl-muted)]">
                       {tool.description}
                     </p>
                   </Link>
@@ -161,12 +136,14 @@ export function ToolGrid() {
 
                 <Link
                   href={`/tools/${tool.slug}`}
-                  className="mt-4 flex items-center justify-between border-t border-[var(--pl-border)] pt-3 text-[11px] text-[var(--pl-muted)]"
+                  className="mt-5 flex items-center justify-between border-t border-[var(--pl-border)] pt-3.5 text-xs"
                 >
-                  <span>{tool.category}</span>
-                  <span className="inline-flex items-center gap-1 font-medium text-emerald-600 dark:text-emerald-300">
+                  <span className="font-medium text-[var(--pl-subtle)]">
+                    {tool.category}
+                  </span>
+                  <span className="inline-flex items-center gap-1 font-semibold text-[#0F5C45] transition-transform duration-200 group-hover:translate-x-0.5 dark:text-[#F28C28]">
                     Open
-                    <ArrowUpRight className="h-3.5 w-3.5" />
+                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
                   </span>
                 </Link>
               </div>

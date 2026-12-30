@@ -126,7 +126,7 @@ export function ImageStudioTool() {
   async function downloadAllZip() {
     const zip = new JSZip();
     for (const item of results) zip.file(item.outputName, item.outputBlob);
-    downloadBlob(await zip.generateAsync({ type: "blob" }), "pocketlab-images.zip");
+    downloadBlob(await zip.generateAsync({ type: "blob" }), "pocketlabs-images.zip");
   }
 
   const totalOriginal = results.reduce((acc, r) => acc + r.originalSize, 0);

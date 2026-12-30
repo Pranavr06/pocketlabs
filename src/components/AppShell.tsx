@@ -2,30 +2,18 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { FlaskConical, Moon, Search, ShieldCheck, Sun, Workflow } from "lucide-react";
-import { CommandLauncher } from "./CommandLauncher";
+import { FlaskConical, Moon, Settings, Sun } from "lucide-react";
+import { NavbarSearch } from "./NavbarSearch";
 import { FileHandoffProvider } from "@/lib/file-handoff";
 import { getStoredTheme, setStoredTheme, type ThemeMode } from "@/lib/local-store";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
-  const [launcherOpen, setLauncherOpen] = useState(false);
-  const [theme, setTheme] = useState<ThemeMode>("dark");
+  const [theme, setTheme] = useState<ThemeMode>("light");
 
   useEffect(() => {
     const initial = getStoredTheme();
     setTheme(initial);
     document.documentElement.classList.toggle("dark", initial === "dark");
-  }, []);
-
-  useEffect(() => {
-    function handleKeyDown(e: KeyboardEvent) {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setLauncherOpen((prev) => !prev);
-      }
-    }
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
   function toggleTheme() {
@@ -38,75 +26,72 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <FileHandoffProvider>
       <div className="min-h-screen flex flex-col">
-        <header className="no-print sticky top-0 z-40 border-b border-[var(--pl-border)] bg-[var(--pl-bg)]/85 backdrop-blur-md">
-          <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+        <header className="no-print sticky top-0 z-40 border-b border-white/12 bg-[#0F5C45] text-white transition-colors duration-300 dark:bg-[#04110D]">
+          <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
             <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/12 text-emerald-600 dark:text-emerald-300 transition group-hover:scale-105">
-                <FlaskConical className="h-4.5 w-4.5" />
-              </div>
-              <div className="flex flex-col leading-tight">
-                <span className="text-sm font-semibold tracking-tight">PocketLab</span>
-                <span className="text-[11px] text-[var(--pl-muted)]">
-                  0 bytes uploaded · 100% Local
-                </span>
-              </div>
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/12 text-[#F28C28] transition-colors duration-300 group-hover:bg-white/18">
+                <FlaskConical className="h-4 w-4" strokeWidth={1.75} />
+              </span>
+              <span className="text-[15px] font-semibold tracking-tight text-white">
+                PocketLabs
+              </span>
             </Link>
 
             <div className="flex items-center gap-2">
-              <Link
-                href="/tools/pipeline-runner"
-                className="hidden items-center gap-1.5 rounded-xl border border-[var(--pl-border)] bg-[var(--pl-surface)] px-3 py-1.5 text-xs font-medium text-[var(--pl-muted)] transition hover:text-[var(--pl-text)] sm:inline-flex"
-              >
-                <Workflow className="h-3.5 w-3.5 text-emerald-500" />
-                Pipelines
-              </Link>
-
-              <div className="hidden items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300 md:flex">
-                <ShieldCheck className="h-3.5 w-3.5" />
-                <span>0 bytes uploaded · 100% Local</span>
-              </div>
-
-              <button
-                onClick={() => setLauncherOpen(true)}
-                className="flex items-center gap-2 rounded-xl border border-[var(--pl-border)] bg-[var(--pl-surface)] px-3 py-1.5 text-xs text-[var(--pl-muted)] transition hover:text-[var(--pl-text)]"
-              >
-                <Search className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">Search tools...</span>
-                <kbd className="rounded border border-[var(--pl-border)] bg-[var(--pl-surface-2)] px-1.5 py-0.5 font-mono text-[10px]">
-                  ⌘K
-                </kbd>
-              </button>
+              <NavbarSearch />
 
               <button
                 onClick={toggleTheme}
                 aria-label="Toggle color theme"
-                className="flex h-8 w-8 items-center justify-center rounded-xl border border-[var(--pl-border)] bg-[var(--pl-surface)] text-[var(--pl-muted)] transition hover:text-[var(--pl-text)]"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/18 bg-white/10 text-white/90 transition-colors duration-200 hover:bg-white/16"
               >
                 {theme === "dark" ? (
-                  <Sun className="h-4 w-4" />
+                  <Sun className="h-4 w-4" strokeWidth={1.75} />
                 ) : (
-                  <Moon className="h-4 w-4" />
+                  <Moon className="h-4 w-4" strokeWidth={1.75} />
                 )}
               </button>
+
+              <Link
+                href="/settings"
+                aria-label="Settings"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-3.5 text-xs font-semibold text-[#0F5C45] transition-colors duration-200 hover:bg-[#F28C28] hover:text-[#09261D]"
+              >
+                <Settings className="h-3.5 w-3.5" strokeWidth={2} />
+                <span className="hidden sm:inline">Settings</span>
+              </Link>
             </div>
           </div>
         </header>
 
         <main className="flex-1">{children}</main>
 
-        <footer className="no-print border-t border-[var(--pl-border)] py-6">
-          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 text-xs text-[var(--pl-muted)] sm:flex-row sm:px-6">
-            <span>
-              PocketLab — 100% local-first browser toolbox for developers &amp; engineering
-              students.
-            </span>
-            <span className="font-mono text-[11px]">
-              0 bytes uploaded · Offline-capable · Canvas + Web Crypto + WASM
-            </span>
+        <footer className="no-print border-t border-[var(--pl-border)] bg-[#093B2C] py-10 text-white dark:bg-[#04110D]">
+          <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6">
+            <div>
+              <div className="flex items-center gap-2">
+                <FlaskConical className="h-4 w-4 text-[#F28C28]" strokeWidth={1.75} />
+                <span className="font-serif text-xl tracking-tight text-white">
+                  PocketLabs
+                </span>
+              </div>
+              <p className="mt-1.5 text-xs text-white/70">
+                Every file stays on your device. Zero uploads, no account required.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-5 text-xs text-white/75">
+              <Link href="/#tools" className="hover:text-white">
+                All tools
+              </Link>
+              <Link href="/settings" className="hover:text-white">
+                Settings
+              </Link>
+              <span className="font-mono text-[11px] text-[#F28C28]">
+                0 bytes uploaded
+              </span>
+            </div>
           </div>
         </footer>
-
-        <CommandLauncher open={launcherOpen} onClose={() => setLauncherOpen(false)} />
       </div>
     </FileHandoffProvider>
   );

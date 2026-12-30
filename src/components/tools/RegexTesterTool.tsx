@@ -6,7 +6,7 @@ export function RegexTesterTool() {
   const [pattern, setPattern] = useState("\\b[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-z]{2,}\\b");
   const [flags, setFlags] = useState("gi");
   const [sample, setSample] = useState(
-    "Contact dev@pocketlab.local or support@example.org for offline builds."
+    "Contact dev@pocketlabs.local or support@example.org for offline builds."
   );
 
   const result = useMemo(() => {

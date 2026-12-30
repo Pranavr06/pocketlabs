@@ -11,7 +11,7 @@ export function PdfRotateWatermarkTool() {
   const { consumePendingFiles } = useFileHandoff();
   const [file, setFile] = useState<File | null>(null);
   const [rotation, setRotation] = useState<0 | 90 | 180 | 270>(0);
-  const [watermark, setWatermark] = useState("POCKETLAB · DRAFT");
+  const [watermark, setWatermark] = useState("POCKETLABS · DRAFT");
   const [working, setWorking] = useState(false);
 
   useEffect(() => {

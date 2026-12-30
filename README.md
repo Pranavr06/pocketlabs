@@ -1,15 +1,18 @@
-# Pocket Labs
+# PocketLabs
 
-Local-first, zero-upload browser toolbox for developers & engineering students — image/PDF pipelines, ATS resume X-Ray, print-ready lab formatter, and dev utilities running 100% client-side.
+Private, zero-upload browser toolbox for students and everyday work — document scanner, PDF tools, ATS resume checker, formal/informal letter formatter, image/video/audio editors, ZIP studio, bills, and student expense tracker running 100% locally in your browser.
 
 ## Tech Stack
 
 - **Framework:** Next.js (App Router) + React + TypeScript
-- **Styling:** Tailwind CSS + Lucide icons
+- **Styling:** Tailwind CSS v4 + Lucide icons (`Emerald #0F5C45 · White #FFFFFF · Tangerine #F28C28`)
+- **Typography:** `Instrument Serif`, `Geist`, and `Geist Mono`
 - **Client-Side Engines:**
   - Images: HTML5 `<canvas>` + `browser-image-compression` + `jszip`
-  - PDFs: `pdf-lib` + `pdfjs-dist` (Merge, Split, Redact, ATS Resume X-Ray)
-  - Future: `@ffmpeg/ffmpeg` (WASM media tools), Web Crypto API, `qrcode`
+  - PDFs: `pdf-lib` + `pdfjs-dist`
+  - Video: `@ffmpeg/ffmpeg` (WebAssembly)
+  - Audio: Native Web Audio API
+  - QR Codes: `qrcode`
 
 ## Getting Started
 
@@ -18,11 +21,18 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser. Press `⌘K` (or `Ctrl+K`) anywhere to open the command launcher.
+Open [http://localhost:3000](http://localhost:3000) in your browser. Press `⌘K` (or `Ctrl+K`) anywhere to expand the live search bar, and manage theme & local cache at `/settings`.
 
-## Included Flagship Tools
+## Categories (28 Tools)
 
-1. **ATS Resume X-Ray** (`/tools/ats-xray`) — Extracts raw text from PDF/TXT resumes locally, checks sections and contact info, flags formatting risks, and scores keyword match against a job description.
-2. **Lab Record Formatter** (`/tools/lab-formatter`) — Formats engineering lab experiments into a print-ready A4 sheet with live preview and Print-to-PDF.
-3. **Image Compressor & Converter** (`/tools/image-studio`) — Batch compresses and converts PNG/JPEG/WebP images with live size savings and ZIP export.
-4. **PDF Merge, Split & Redact** (`/tools/pdf-studio`) — Merges PDFs, extracts custom page ranges, or applies blackout redaction boxes and strips metadata client-side.
+1. **Flagship** — ATS Resume X-Ray, Formal & Informal Letter Formatter, True PII Redactor, PDF Pre-Flight & Print-Ink Checker
+2. **PDF** — Mobile Document Scanner & PDF Studio, Images ↔ PDF Converter, Merge & Split PDF, Reverse / Remove / Odd-Even Pages, Compress PDF, Sign PDF, PDF Presentation Mode, Rotate & Watermark PDF, PDF to Word (`.doc`)
+3. **Image** — Image Compressor & Format Converter, Image Resizer & Cropper, Local Studio & Template Maker, Corner Badge Cleanup, EXIF Metadata Stripper, Screenshot Studio
+4. **Video** — Video Compressor & GIF Maker (`<8MB` Discord, `<10MB` GitHub, GIF)
+5. **Audio** — Audio Editor (Trim & Volume), Extract Audio from Video
+6. **Files** — ZIP Extractor & Creator
+7. **Other** — Invoice / Receipt / Quote / Bill / Expense Report Maker, Profit Margin Calculator, Student Monthly Expense Sheet (`localStorage`), QR Code Generator, Contact QR Code (vCard)
+
+## Privacy
+
+Zero backend uploads. Every file and expense record is processed strictly inside your browser.

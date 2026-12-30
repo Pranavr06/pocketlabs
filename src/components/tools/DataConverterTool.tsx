@@ -34,7 +34,7 @@ export function DataConverterTool() {
   const [fromFmt, setFromFmt] = useState<DataFmt>("json");
   const [toFmt, setToFmt] = useState<DataFmt>("yaml");
   const [input, setInput] = useState(
-    '[\n  { "tool": "PocketLab", "local": true },\n  { "tool": "ATS X-Ray", "local": true }\n]'
+    '[\n  { "tool": "PocketLabs", "local": true },\n  { "tool": "ATS X-Ray", "local": true }\n]'
   );
 
   useEffect(() => {

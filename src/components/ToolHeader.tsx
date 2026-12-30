@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Pin, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Pin } from "lucide-react";
 import {
   getFavoriteSlugs,
   recordRecentSlug,
@@ -25,43 +25,38 @@ export function ToolHeader({ slug, title, description, category }: ToolHeaderPro
   }, [slug]);
 
   return (
-    <div className="no-print mb-8">
+    <div className="no-print mb-8 border-b border-[var(--pl-border)] pb-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--pl-muted)] transition hover:text-[var(--pl-text)]"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--pl-muted)] transition-colors duration-150 hover:text-[var(--pl-text)]"
         >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          All PocketLab tools
+          <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />
+          All tools
         </Link>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
+          <span className="font-mono text-xs text-[var(--pl-subtle)]">
+            {category}
+          </span>
           <button
             onClick={() => setPinned(toggleFavoriteSlug(slug).includes(slug))}
-            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium transition ${
+            className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors duration-150 ${
               pinned
-                ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                ? "border-[var(--pl-accent)] bg-[var(--pl-surface-2)] text-[var(--pl-accent)]"
                 : "border-[var(--pl-border)] bg-[var(--pl-surface)] text-[var(--pl-muted)] hover:text-[var(--pl-text)]"
             }`}
           >
-            <Pin className="h-3 w-3" />
-            {pinned ? "Pinned" : "Pin tool"}
+            <Pin className="h-3.5 w-3.5" strokeWidth={1.5} />
+            {pinned ? "Pinned" : "Pin"}
           </button>
-
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
-            <ShieldCheck className="h-3 w-3" />
-            0 bytes uploaded · 100% Local
-          </div>
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2.5">
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h1>
-        <span className="rounded-full border border-[var(--pl-border)] bg-[var(--pl-surface-2)] px-2.5 py-0.5 text-xs text-[var(--pl-muted)]">
-          {category}
-        </span>
-      </div>
-      <p className="mt-2 max-w-2xl text-sm text-[var(--pl-muted)]">{description}</p>
+      <h1 className="text-2xl font-medium tracking-tight sm:text-3xl">{title}</h1>
+      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--pl-muted)]">
+        {description}
+      </p>
     </div>
   );
 }

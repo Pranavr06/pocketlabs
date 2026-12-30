@@ -1,22 +1,28 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { AppShell } from "@/components/AppShell";
 
-const inter = Inter({
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-geist",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-geist-mono",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-serif",
 });
 
 export const metadata: Metadata = {
-  title: "PocketLab — 100% Local-First Browser Utility Suite",
+  title: "PocketLabs — Private Browser Tools for Students",
   description:
-    "Zero-upload browser toolbox for developers and engineering students: ATS resume X-Ray, print-ready lab record formatter, true PII redactor, ffmpeg.wasm video shrinker, PDF studio, and dev utilities.",
+    "Scan notes to PDF, format letters and resumes, redact private details, edit images, audio, and video, track expenses, and create bills strictly in your browser.",
 };
 
 export default function RootLayout({
@@ -25,7 +31,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`dark ${inter.variable} ${jetbrainsMono.variable}`}>
+    <html
+      lang="en"
+      className={`${geist.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
+    >
       <body className="font-sans antialiased">
         <AppShell>{children}</AppShell>
       </body>

@@ -5,8 +5,8 @@ import { useFileHandoff } from "@/lib/file-handoff";
 
 export function JsonDiffTool() {
   const { consumePendingFiles } = useFileHandoff();
-  const [left, setLeft] = useState('{\n  "app": "PocketLab",\n  "local": true,\n  "version": 1\n}');
-  const [right, setRight] = useState('{\n  "app": "PocketLab",\n  "local": true,\n  "version": 2,\n  "offline": true\n}');
+  const [left, setLeft] = useState('{\n  "app": "PocketLabs",\n  "local": true,\n  "version": 1\n}');
+  const [right, setRight] = useState('{\n  "app": "PocketLabs",\n  "local": true,\n  "version": 2,\n  "offline": true\n}');
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {

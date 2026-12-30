@@ -72,7 +72,7 @@ export function PdfImagesTool() {
       const out = await pdf.save();
       downloadBlob(
         new Blob([out as BlobPart], { type: "application/pdf" }),
-        "pocketlab-images.pdf"
+        "pocketlabs-images.pdf"
       );
     } finally {
       setWorking(false);

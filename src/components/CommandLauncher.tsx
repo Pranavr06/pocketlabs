@@ -68,38 +68,38 @@ export function CommandLauncher({ open, onClose }: CommandLauncherProps) {
 
   return (
     <div
-      className="no-print fixed inset-0 z-50 flex items-start justify-center bg-black/60 px-4 pt-[12vh] backdrop-blur-sm"
+      className="no-print fixed inset-0 z-50 flex items-start justify-center bg-black/55 px-4 pt-[12vh] backdrop-blur-xs"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="Command palette"
     >
       <div
-        className="w-full max-w-xl overflow-hidden rounded-2xl border border-[var(--pl-border)] bg-[var(--pl-surface)] shadow-2xl"
+        className="w-full max-w-xl overflow-hidden rounded-xl border border-[var(--pl-border)] bg-[var(--pl-surface)] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 border-b border-[var(--pl-border)] px-4 py-3.5">
-          <Search className="h-4 w-4 text-[var(--pl-muted)]" />
+        <div className="flex items-center gap-3 border-b border-[var(--pl-border)] px-4 py-3">
+          <Search className="h-4 w-4 text-[var(--pl-subtle)]" strokeWidth={1.5} />
           <input
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search 22 PocketLab tools (e.g. ATS, PII, JSON, video, PDF)..."
-            className="w-full bg-transparent text-sm outline-none placeholder:text-[var(--pl-muted)]"
+            placeholder="Search tools"
+            className="w-full bg-transparent text-sm outline-none placeholder:text-[var(--pl-subtle)]"
           />
           <button
             onClick={onClose}
-            className="rounded-md p-1 text-[var(--pl-muted)] transition hover:bg-black/10 dark:hover:bg-white/10"
+            className="rounded-md p-1 text-[var(--pl-subtle)] transition-colors duration-150 hover:bg-[var(--pl-surface-2)] hover:text-[var(--pl-text)]"
             aria-label="Close command palette"
           >
-            <X className="h-4 w-4" />
+            <X className="h-4 w-4" strokeWidth={1.5} />
           </button>
         </div>
 
         {!query && recentTools.length > 0 && (
           <div className="border-b border-[var(--pl-border)] px-4 py-2.5">
-            <div className="mb-1.5 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--pl-muted)]">
-              <Clock className="h-3 w-3" />
+            <div className="mb-2 flex items-center gap-1.5 text-xs font-medium text-[var(--pl-subtle)]">
+              <Clock className="h-3.5 w-3.5" strokeWidth={1.5} />
               Recent
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -110,9 +110,9 @@ export function CommandLauncher({ open, onClose }: CommandLauncherProps) {
                     router.push(`/tools/${tool.slug}`);
                     onClose();
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--pl-border)] bg-[var(--pl-surface-2)] px-2.5 py-1 text-xs font-medium transition hover:border-emerald-500/40"
+                  className="inline-flex h-7 items-center gap-1.5 rounded-md border border-[var(--pl-border)] bg-[var(--pl-surface-2)] px-2 text-xs font-medium transition-colors duration-150 hover:text-[var(--pl-accent)]"
                 >
-                  <ToolIcon name={tool.icon} className="h-3 w-3 text-emerald-500" />
+                  <ToolIcon name={tool.icon} className="h-3.5 w-3.5 text-[var(--pl-muted)]" />
                   {tool.shortName}
                 </button>
               ))}
@@ -123,7 +123,7 @@ export function CommandLauncher({ open, onClose }: CommandLauncherProps) {
         <div className="max-h-80 overflow-y-auto p-2">
           {results.length === 0 ? (
             <div className="px-3 py-8 text-center text-sm text-[var(--pl-muted)]">
-              No matching tools for &ldquo;{query}&rdquo;.
+              No tools match &ldquo;{query}&rdquo;
             </div>
           ) : (
             results.map((tool, index) => {
@@ -136,38 +136,27 @@ export function CommandLauncher({ open, onClose }: CommandLauncherProps) {
                     router.push(`/tools/${tool.slug}`);
                     onClose();
                   }}
-                  className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition ${
-                    selected
-                      ? "bg-emerald-500/12"
-                      : "hover:bg-black/5 dark:hover:bg-white/5"
+                  className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition-colors duration-150 ${
+                    selected ? "bg-[var(--pl-surface-2)]" : "hover:bg-[var(--pl-surface-2)]/60"
                   }`}
                 >
-                  <div
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${
-                      selected
-                        ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-600 dark:text-emerald-300"
-                        : "border-[var(--pl-border)] bg-[var(--pl-surface-2)] text-[var(--pl-muted)]"
-                    }`}
-                  >
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[var(--pl-border)] bg-[var(--pl-bg)] text-[var(--pl-muted)]">
                     <ToolIcon name={tool.icon} className="h-4 w-4" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
                       <span className="truncate text-sm font-medium">{tool.name}</span>
-                      <span className="rounded-full border border-[var(--pl-border)] bg-[var(--pl-surface-2)] px-2 py-0.5 text-[10px] font-medium text-[var(--pl-muted)]">
-                        {tool.category}
-                      </span>
+                      <span className="text-xs text-[var(--pl-subtle)]">{tool.category}</span>
                     </div>
                     <p className="truncate text-xs text-[var(--pl-muted)]">
                       {tool.description}
                     </p>
                   </div>
                   <ArrowRight
-                    className={`h-4 w-4 shrink-0 transition ${
-                      selected
-                        ? "translate-x-0.5 text-emerald-500"
-                        : "text-[var(--pl-muted)]/40"
+                    className={`h-4 w-4 shrink-0 transition-opacity duration-150 ${
+                      selected ? "text-[var(--pl-accent)] opacity-100" : "opacity-0"
                     }`}
+                    strokeWidth={1.5}
                   />
                 </button>
               );
@@ -175,22 +164,22 @@ export function CommandLauncher({ open, onClose }: CommandLauncherProps) {
           )}
         </div>
 
-        <div className="flex items-center justify-between border-t border-[var(--pl-border)] bg-[var(--pl-surface-2)] px-4 py-2 text-[11px] text-[var(--pl-muted)]">
+        <div className="flex items-center justify-between border-t border-[var(--pl-border)] bg-[var(--pl-surface-2)] px-4 py-2 text-xs text-[var(--pl-subtle)]">
           <div className="flex items-center gap-3">
             <span>
-              <kbd className="rounded border border-[var(--pl-border)] px-1.5 py-0.5 font-mono text-[10px]">
+              <kbd className="rounded border border-[var(--pl-border)] bg-[var(--pl-surface)] px-1.5 py-0.5 font-mono text-[10px]">
                 ↑↓
               </kbd>{" "}
               navigate
             </span>
             <span>
-              <kbd className="rounded border border-[var(--pl-border)] px-1.5 py-0.5 font-mono text-[10px]">
+              <kbd className="rounded border border-[var(--pl-border)] bg-[var(--pl-surface)] px-1.5 py-0.5 font-mono text-[10px]">
                 ↵
               </kbd>{" "}
               open
             </span>
           </div>
-          <span>0 bytes uploaded · 100% Local</span>
+          <span className="font-mono text-[11px]">Local only</span>
         </div>
       </div>
     </div>

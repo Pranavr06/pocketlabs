@@ -26,7 +26,7 @@ Software Engineering Intern — Acme Labs (May 2026 – Jul 2026)
 - Automated CI pipelines across 14 microservices and cut build time by 25%.
 
 Projects
-PocketLab — Local-First Browser Toolbox
+PocketLabs — Local-First Browser Toolbox
 - Implemented client-side PDF merge/split/redact and image compression pipelines with Web Workers.
 
 Technical Skills

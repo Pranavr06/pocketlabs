@@ -9,7 +9,7 @@ function toHex(buf: ArrayBuffer): string {
 }
 
 export function EncodingHashTool() {
-  const [input, setInput] = useState("PocketLab runs 100% locally.");
+  const [input, setInput] = useState("PocketLabs runs 100% locally.");
   const [hmacKey, setHmacKey] = useState("secret-key");
   const [sha256, setSha256] = useState("");
   const [sha512, setSha512] = useState("");

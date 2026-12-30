@@ -6,7 +6,7 @@ import { Download } from "lucide-react";
 import { downloadBlob } from "@/lib/format";
 
 export function QrGeneratorTool() {
-  const [text, setText] = useState("https://github.com/pocketlab");
+  const [text, setText] = useState("https://github.com/pocketlabs");
   const [darkColor, setDarkColor] = useState("#0f172a");
   const [lightColor, setLightColor] = useState("#ffffff");
   const [pngUrl, setPngUrl] = useState("");
@@ -74,7 +74,7 @@ export function QrGeneratorTool() {
             disabled={!pngUrl}
             onClick={async () => {
               const res = await fetch(pngUrl);
-              downloadBlob(await res.blob(), "pocketlab-qr.png");
+              downloadBlob(await res.blob(), "pocketlabs-qr.png");
             }}
             className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-4 py-2 text-xs font-semibold text-zinc-950"
           >
@@ -86,7 +86,7 @@ export function QrGeneratorTool() {
             onClick={() =>
               downloadBlob(
                 new Blob([svgMarkup], { type: "image/svg+xml" }),
-                "pocketlab-qr.svg"
+                "pocketlabs-qr.svg"
               )
             }
             className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--pl-border)] bg-[var(--pl-surface-2)] px-4 py-2 text-xs font-semibold"
